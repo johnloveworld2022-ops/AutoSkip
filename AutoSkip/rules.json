@@ -1,0 +1,47 @@
+{
+  "ProcessWhitelist": [],
+  "ProcessBlacklist": [
+    "Taskmgr",
+    "cmd",
+    "conhost"
+  ],
+  "IgnoreWindowKeywords": [
+    "保存",
+    "另存为",
+    "打印"
+  ],
+  "CloseWindowIfTitleContains": [
+    "广告",
+    "更新",
+    "升级",
+    "订阅",
+    "公告"
+  ],
+  "PressEscIfTitleContains": [
+    "广告",
+    "弹窗",
+    "提示",
+    "订阅"
+  ],
+  "ButtonKeywords": [
+    "跳过",
+    "关闭",
+    "我知道了",
+    "知道了",
+    "以后再说",
+    "稍后",
+    "下次再说",
+    "拒绝",
+    "不同意",
+    "取消",
+    "No thanks",
+    "No Thank You",
+    "Not now",
+    "Skip",
+    "Close",
+    "Decline",
+    "Dismiss",
+    "Remind me later"
+  ]
+}
+
