@@ -1,0 +1,37 @@
+name: build-autoskip-win
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version (e.g., 0.1.0)"
+        required: false
+  push:
+    paths:
+      - '**/*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+
+      - name: Package AutoSkip
+        shell: pwsh
+        run: |
+          $version = if ('${{ github.event.inputs.version }}') { '${{ github.event.inputs.version }}' } else { (Get-Date -Format '0.1.0+yyyyMMddHHmm') }
+          ./packaging/build_and_package.ps1 -Version $version -Configuration Release -Runtime win-x64 -SelfContained
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoSkip-win64
+          path: |
+            AutoSkip/AutoSkip_*_v*.zip
+
